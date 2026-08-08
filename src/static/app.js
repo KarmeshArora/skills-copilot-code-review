@@ -1212,6 +1212,7 @@ document.addEventListener("DOMContentLoaded", () => {
     announcementsModal.classList.remove("hidden");
     setTimeout(() => {
       announcementsModal.classList.add("show");
+      announcementMessageInput.focus();
     }, 10);
     fetchAllAnnouncements();
   }
