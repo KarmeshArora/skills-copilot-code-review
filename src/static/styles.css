@@ -668,9 +668,251 @@ footer {
 }
 
 .announcement-banner {
-  background-color: var(--success);
+  background: linear-gradient(145deg, var(--success), #1b5e20);
   color: var(--primary-text);
   text-align: center;
-  padding: 15px;
+  padding: 12px 16px;
   font-weight: bold;
+  border-radius: 5px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+.announcement-banner .announcement-item {
+  margin: 0;
+}
+
+.announcement-banner .announcement-item + .announcement-item {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Manage announcements button in header */
+#manage-announcements-button {
+  border: none;
+  color: var(--primary-text);
+  cursor: pointer;
+}
+
+/* Announcements management modal */
+.announcements-modal-content {
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.announcements-modal-content h3 {
+  color: var(--primary);
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.announcements-admin-section,
+.announcement-form-section {
+  margin-top: 12px;
+}
+
+.announcements-admin-section h4,
+.announcement-form-section h4 {
+  color: var(--primary);
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.announcements-admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.announcements-empty {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+}
+
+.announcement-admin-item {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--success);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background-color: var(--surface);
+  transition: box-shadow 0.2s ease;
+}
+
+.announcement-admin-item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.announcement-admin-item.is-inactive {
+  border-left-color: var(--text-secondary);
+  opacity: 0.85;
+}
+
+.announcement-admin-item-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+
+.announcement-status-badge {
+  font-size: 0.65rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.announcement-status-badge.active {
+  background-color: var(--success-light);
+  color: var(--success);
+}
+
+.announcement-status-badge.inactive {
+  background-color: var(--border-light);
+  color: var(--text-secondary);
+}
+
+.announcement-admin-message-text {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.announcement-admin-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.announcement-admin-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.announcement-edit-btn,
+.announcement-delete-btn {
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  border-radius: 15px;
+  font-weight: 500;
+}
+
+.announcement-edit-btn {
+  background-color: var(--primary);
+  color: white;
+}
+
+.announcement-edit-btn:hover {
+  background-color: var(--primary-light);
+}
+
+.announcement-delete-btn {
+  background-color: var(--error);
+  color: white;
+}
+
+.announcement-delete-btn:hover {
+  background-color: #a51c1c;
+}
+
+/* Announcement form */
+#announcement-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+#announcement-form label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+#announcement-form textarea,
+#announcement-form input[type="date"] {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  width: 100%;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#announcement-form textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+#announcement-form textarea:focus,
+#announcement-form input[type="date"]:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 2px rgba(83, 75, 174, 0.1);
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.optional-label {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.required-label {
+  color: var(--error);
+}
+
+.announcement-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.close-announcements-modal {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  line-height: 1;
+}
+
+.close-announcements-modal:hover {
+  color: var(--text-primary);
+}
+
+@media (max-width: 767px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
 }

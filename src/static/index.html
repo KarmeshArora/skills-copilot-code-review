@@ -12,10 +12,13 @@
     />
   </head>
   <body>
-    <div class="announcement-banner">
-      📢 Activity registration is open until the end of the month. Don't lose
-      your spot!
-    </div>
+    <div
+      id="announcement-banner"
+      class="announcement-banner hidden"
+      role="status"
+      aria-live="polite"
+      aria-label="School announcements"
+    ></div>
     <header>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
@@ -27,6 +30,14 @@
           </button>
           <div id="user-info" class="hidden">
             <span id="display-name"></span>
+            <button
+              id="manage-announcements-button"
+              class="icon-button"
+              aria-label="Manage announcements"
+            >
+              <span aria-hidden="true">📢</span>
+              <span>Announcements</span>
+            </button>
             <button id="logout-button">Logout</button>
           </div>
         </div>
@@ -174,6 +185,89 @@
           <button type="submit">Login</button>
         </form>
         <div id="login-message" class="hidden message"></div>
+      </div>
+    </div>
+
+    <!-- Announcements Management Modal -->
+    <div
+      id="announcements-modal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="announcements-modal-title"
+    >
+      <div class="modal-content announcements-modal-content">
+        <button
+          type="button"
+          class="close-announcements-modal"
+          aria-label="Close announcements manager"
+        >
+          &times;
+        </button>
+        <h3 id="announcements-modal-title">Manage Announcements</h3>
+        <div
+          id="announcements-admin-message"
+          class="hidden message"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <section
+          class="announcements-admin-section"
+          aria-label="Existing announcements"
+        >
+          <h4>Existing announcements</h4>
+          <div id="announcements-admin-list" class="announcements-admin-list">
+            <p class="announcements-empty">Loading announcements...</p>
+          </div>
+        </section>
+
+        <section
+          class="announcement-form-section"
+          aria-label="Add or edit an announcement"
+        >
+          <h4 id="announcement-form-title">Add announcement</h4>
+          <form id="announcement-form">
+            <input type="hidden" id="announcement-id" value="" />
+            <div class="form-group">
+              <label for="announcement-message">Message</label>
+              <textarea
+                id="announcement-message"
+                rows="3"
+                required
+                maxlength="500"
+                placeholder="Write your announcement..."
+              ></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="announcement-start-date"
+                  >Start date
+                  <span class="optional-label">(optional)</span></label
+                >
+                <input type="date" id="announcement-start-date" />
+              </div>
+              <div class="form-group">
+                <label for="announcement-expiration-date"
+                  >Expiration date <span class="required-label">*</span></label
+                >
+                <input type="date" id="announcement-expiration-date" required />
+              </div>
+            </div>
+            <div class="announcement-form-actions">
+              <button
+                type="button"
+                id="announcement-cancel-edit"
+                class="cancel-btn hidden"
+              >
+                Cancel
+              </button>
+              <button type="submit" id="announcement-submit">
+                Add announcement
+              </button>
+            </div>
+          </form>
+        </section>
       </div>
     </div>
 
