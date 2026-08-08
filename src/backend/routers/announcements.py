@@ -205,6 +205,8 @@ def update_announcement(
         raise HTTPException(status_code=404, detail="Announcement not found")
 
     updated = announcements_collection.find_one({"_id": object_id})
+    if not updated:
+        raise HTTPException(status_code=404, detail="Announcement not found")
     return _serialize(updated)
 
 
