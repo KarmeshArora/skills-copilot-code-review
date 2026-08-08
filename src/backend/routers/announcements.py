@@ -12,10 +12,11 @@ from typing import Any, Dict, List, Optional
 
 from bson import ObjectId
 from bson.errors import InvalidId
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, field_validator
 
-from ..database import announcements_collection, teachers_collection
+from ..database import announcements_collection
+from .auth import get_current_teacher
 
 logger = logging.getLogger(__name__)
 
@@ -63,20 +64,6 @@ def _validate_iso_date(value: str, field_name: str) -> None:
         date.fromisoformat(value)
     except (ValueError, TypeError):
         raise ValueError(f"{field_name} must be a valid date (YYYY-MM-DD)")
-
-
-def _require_teacher(teacher_username: Optional[str]) -> Dict[str, Any]:
-    """Ensure the request comes from a valid teacher, or raise 401."""
-    if not teacher_username:
-        raise HTTPException(
-            status_code=401, detail="Authentication required for this action")
-
-    teacher = teachers_collection.find_one({"_id": teacher_username})
-    if not teacher:
-        raise HTTPException(
-            status_code=401, detail="Invalid teacher credentials")
-
-    return teacher
 
 
 def _serialize(announcement: Dict[str, Any]) -> Dict[str, Any]:
@@ -135,11 +122,9 @@ def get_active_announcements() -> List[Dict[str, Any]]:
 
 @router.get("/all", response_model=List[Dict[str, Any]])
 def get_all_announcements(
-    teacher_username: Optional[str] = Query(None)
+    teacher: Dict[str, Any] = Depends(get_current_teacher)
 ) -> List[Dict[str, Any]]:
     """Get every announcement (active or expired) - requires authentication."""
-    _require_teacher(teacher_username)
-
     announcements = [
         _serialize(doc)
         for doc in announcements_collection.find().sort("expiration_date", -1)
@@ -151,10 +136,9 @@ def get_all_announcements(
 @router.post("/", response_model=Dict[str, Any])
 def create_announcement(
     payload: AnnouncementPayload,
-    teacher_username: Optional[str] = Query(None)
+    teacher: Dict[str, Any] = Depends(get_current_teacher)
 ) -> Dict[str, Any]:
     """Create a new announcement - requires authentication."""
-    teacher = _require_teacher(teacher_username)
     _validate_date_order(payload.start_date, payload.expiration_date)
 
     document = {
@@ -179,10 +163,9 @@ def create_announcement(
 def update_announcement(
     announcement_id: str,
     payload: AnnouncementPayload,
-    teacher_username: Optional[str] = Query(None)
+    teacher: Dict[str, Any] = Depends(get_current_teacher)
 ) -> Dict[str, Any]:
     """Update an existing announcement - requires authentication."""
-    _require_teacher(teacher_username)
     _validate_date_order(payload.start_date, payload.expiration_date)
 
     object_id = _to_object_id(announcement_id)
@@ -213,10 +196,9 @@ def update_announcement(
 @router.delete("/{announcement_id}")
 def delete_announcement(
     announcement_id: str,
-    teacher_username: Optional[str] = Query(None)
+    teacher: Dict[str, Any] = Depends(get_current_teacher)
 ) -> Dict[str, str]:
     """Delete an announcement - requires authentication."""
-    _require_teacher(teacher_username)
 
     object_id = _to_object_id(announcement_id)
 

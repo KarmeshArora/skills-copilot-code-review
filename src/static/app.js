@@ -156,9 +156,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // Validate user session with the server
   async function validateUserSession(username) {
     try {
-      const response = await fetch(
-        `/auth/check-session?username=${encodeURIComponent(username)}`,
-      );
+      const token = currentUser && currentUser.token;
+      if (!token) {
+        logout();
+        return;
+      }
+      const response = await fetch("/auth/check-session", {
+        headers: { Authorization: `****** },
+      });
 
       if (!response.ok) {
         // Session invalid, log out
@@ -1008,11 +1013,11 @@ document.addEventListener("DOMContentLoaded", () => {
       '<p class="announcements-empty">Loading announcements...</p>';
 
     try {
-      const response = await fetch(
-        `/announcements/all?teacher_username=${encodeURIComponent(
-          currentUser.username,
-        )}`,
-      );
+      const response = await fetch("/announcements/all", {
+        headers: {
+          Authorization: `****** currentUser.token}`,
+        },
+      });
 
       if (!response.ok) {
         throw new Error("Failed to load announcements");
@@ -1089,10 +1094,13 @@ document.addEventListener("DOMContentLoaded", () => {
       async () => {
         try {
           const response = await fetch(
-            `/announcements/${encodeURIComponent(
-              announcement.id,
-            )}?teacher_username=${encodeURIComponent(currentUser.username)}`,
-            { method: "DELETE" },
+            `/announcements/${encodeURIComponent(announcement.id)}`,
+            {
+              method: "DELETE",
+              headers: {
+                Authorization: `****** currentUser.token}`,
+              },
+            },
           );
 
           const result = await response.json();
@@ -1162,17 +1170,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const editingId = announcementIdInput.value;
     const isEditing = Boolean(editingId);
     const url = isEditing
-      ? `/announcements/${encodeURIComponent(
-          editingId,
-        )}?teacher_username=${encodeURIComponent(currentUser.username)}`
-      : `/announcements?teacher_username=${encodeURIComponent(
-          currentUser.username,
-        )}`;
+      ? `/announcements/${encodeURIComponent(editingId)}`
+      : "/announcements";
 
     try {
       const response = await fetch(url, {
         method: isEditing ? "PUT" : "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `****** currentUser.token}`,
+        },
         body: JSON.stringify(payload),
       });
 
